@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public abstract class Conta implements IConta{
     
     private int agencia;
@@ -43,6 +45,21 @@ public abstract class Conta implements IConta{
     public void setCliente(Cliente cliente) {
         this.cliente = cliente;
     }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(this.numero);
+    }
+
+    @Override
+    public boolean equals(Object o){
+        if(this == o) return true;
+        if(o == null || getClass() != o.getClass()) return false;
+
+        Conta c = (Conta) o;
+
+        return Objects.equals(this.numero, c.numero);
+    }
     
     @Override
     public void sacar(double valor) {
@@ -68,12 +85,6 @@ public abstract class Conta implements IConta{
         } else {
             System.out.println("Valor inválido, insira um valor válido para concluir a operação desejada!");
         }
-    }
-
-    @Override
-    public void transferir(Conta contaDestino, double valor){
-        this.sacar(valor);
-        contaDestino.depositar(valor);
     }
 
     @Override
